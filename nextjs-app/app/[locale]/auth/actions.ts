@@ -7,6 +7,7 @@ import { formToObject, parseWith, redirectWith, safeNext } from "@/lib/forms";
 import { LIMITS, rateLimit } from "@/lib/security/rate-limit";
 import { forgotSchema, loginSchema, registerSchema, resetSchema } from "@/lib/validation/auth";
 import { dashboardPath } from "@/lib/auth/session";
+import { ensureEnvAdminAccount, matchesConfiguredAdminEmail } from "@/lib/auth/env-admin";
 
 const loc = (v: unknown): Locale => (isLocale(v) ? v : DEFAULT_LOCALE);
 
@@ -27,7 +28,22 @@ export async function loginAction(fd: FormData) {
 
   const supabase = await createClient();
   if (!supabase) redirectWith(back, { error: "err.not_configured" });
-  const { data, error } = await supabase.auth.signInWithPassword({ email: p.data.email, password: p.data.password });
+
+  const attemptSignIn = () => supabase.auth.signInWithPassword({ email: p.data.email, password: p.data.password });
+  let { data, error } = await attemptSignIn();
+
+  // Env-configured admin: if the submitted credentials match the configured admin values,
+  // ensure that account exists in Supabase Auth/profile and is promoted, then retry sign-in.
+  if ((error || !data.user) && matchesConfiguredAdminEmail(p.data.email) && p.data.password === (process.env.ADMIN_PASSWORD ?? "")) {
+    const ensured = await ensureEnvAdminAccount();
+    if (ensured.ok) ({ data, error } = await attemptSignIn());
+    else if (ensured.reason === "misconfigured" || ensured.reason === "not_configured") {
+      // fall through to the normal invalid-credentials response
+    } else {
+      redirectWith(back, { error: "err.generic" });
+    }
+  }
+
   if (error || !data.user) {
     // Same message for unknown e-mail and wrong password (no account enumeration).
     redirectWith(back, { error: /not confirmed/i.test(error?.message ?? "") ? "err.email_not_confirmed" : "err.invalid_credentials" });

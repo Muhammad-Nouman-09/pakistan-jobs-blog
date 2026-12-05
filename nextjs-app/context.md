@@ -43,9 +43,8 @@ Key decisions: DB-enforced workflow (definer functions + RLS) · working-copy vs
 
 Migrations `20261123000001…08` (identity/companies, jobs/applications/content, workflow functions, RLS+search, storage, seed data, `save_job`, contact messages). Tables: profiles, candidate_profiles, companies, company_private, company_members, company_invitations, company_verification_documents, job_categories, jobs, job_translations, job_published(+_translations), job_reviews, job_external_clicks, resumes, saved_jobs, applications, application_answers/events/notes, notifications, audit_logs, site_settings, rate_limits, contact_messages, blog_categories, blog_posts, blog_post_translations.
 
-## 6. Authentication — see `docs/permissions.md`
-
-Supabase Auth (e-mail confirmation required), cookie sessions via `@supabase/ssr`, `auth.getUser()` validation on every request, middleware refresh, password policy ≥10 chars + letter + digit, rate-limited login/register/reset (uniform errors, no account enumeration), password reset and confirmation-resend flows. Admin only via `npm run admin:provision`. Suspended/unverified accounts blocked in app and DB.
+## 6. Authentication — see docs/permissions.md\n
+Supabase Auth (e-mail confirmation required), cookie sessions via @supabase/ssr, uth.getUser() validation on every request, middleware refresh, password policy ≥10 chars + letter + digit, rate-limited login/register/reset (uniform errors, no account enumeration), password reset and confirmation-resend flows. Admin provisioning is via pm run admin:provision; additionally, a server-only env-admin reconciliation path (lib/auth/env-admin.ts, invoked by login) ensures the configured ADMIN_EMAIL/ADMIN_PASSWORD account exists in Supabase Auth, is email-confirmed, and has admin role/profile when those exact credentials are submitted (requires SUPABASE_SERVICE_ROLE_KEY). No client-side credential exposure; normal wrong-password attempts remain rejected. Suspended/unconfirmed accounts blocked in app and DB.
 
 ## 7. Permissions — `docs/permissions.md` (matrix + mechanisms)
 
