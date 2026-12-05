@@ -21,6 +21,7 @@ export default async function AdminJobsPage(props: PageProps) {
   return (
     <>
       <Flash params={sp} t={t} />
+      <p><Link className="btn btn-green btn-small" href={path("/jobs/new")}>+ {t("admin.jobs.post")}</Link></p>
       <nav className="tabs" aria-label={t("admin.jobs.statusTabs")} style={{ marginBottom: 14 }}>
         {JOB_FILTERS.map((s) => (
           <Link key={s} href={tabHref(s)} className={s === status ? "active" : undefined} aria-current={s === status ? "page" : undefined}>

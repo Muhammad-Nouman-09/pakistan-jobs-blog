@@ -41,13 +41,19 @@ export async function saveJobAction(fd: FormData) {
   });
   if (error || !id) back({ error: errorKey(error) });
 
-  if (v.intent === "submit") {
+  // "publish" (admin editor only): submit and approve in one step. review_job() re-checks is_admin() in the database.
+  if (v.intent === "publish" && area !== "admin") redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { error: "err.forbidden" });
+  if (v.intent === "submit" || v.intent === "publish") {
     const { error: submitError } = await supabase.rpc("submit_job_for_review", { p_job: id });
     if (submitError) redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { error: errorKey(submitError) });
   }
+  if (v.intent === "publish") {
+    const { error: approveError } = await supabase.rpc("review_job", { p_job: id, p_action: "approve", p_reason: null });
+    if (approveError) redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { error: errorKey(approveError) });
+  }
   revalidatePath(listPath);
   revalidateTag(PUBLIC_TAG);
-  redirectWith(localePath(locale, `/${area}/jobs/${id}`), { msg: v.intent === "submit" ? "jobform.submitted" : "jobform.saved" });
+  redirectWith(localePath(locale, `/${area}/jobs/${id}`), { msg: v.intent === "publish" ? "jobform.published" : v.intent === "submit" ? "jobform.submitted" : "jobform.saved" });
 }
 
 /** Employer/admin workflow buttons on a job: withdraw from review, archive, restore. */

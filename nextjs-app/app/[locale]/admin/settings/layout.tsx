@@ -11,6 +11,7 @@ export default async function SettingsLayout({ children, params }: { children: R
   return (
     <>
       <AdminTabs
+        horizontal
         label={t("admin.settings.tabs")}
         items={[
           { href: adminPath(locale, "/settings/general"), label: t("admin.settings.general") },

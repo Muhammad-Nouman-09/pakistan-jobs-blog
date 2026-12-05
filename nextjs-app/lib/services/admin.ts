@@ -428,3 +428,12 @@ export async function getReports(sb: SB) {
     truncated: (companies.data?.length ?? 0) >= REPORT_LIMITS.companies || (users.data?.length ?? 0) >= REPORT_LIMITS.users
   };
 }
+
+/** Companies an admin can post a job for. Verified companies first: only those can be approved/published. */
+export async function companyOptions(sb: SB): Promise<{ id: string; name: string; verified: boolean }[]> {
+  const { data, error } = await sb.from("companies").select("id,name,verification_status").order("name").limit(1000);
+  log("company-options", error);
+  const rows = ((data ?? []) as { id: string; name: string; verification_status: string }[])
+    .map((c) => ({ id: c.id, name: c.name, verified: c.verification_status === "verified" }));
+  return [...rows.filter((c) => c.verified), ...rows.filter((c) => !c.verified)];
+}

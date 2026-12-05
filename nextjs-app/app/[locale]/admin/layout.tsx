@@ -42,8 +42,10 @@ export default async function AdminLayout({ children, params }: { children: Reac
     <main className="section">
       <div className="container">
         <h1 style={{ fontSize: 30, margin: "0 0 14px" }}>{t("admin.title")}</h1>
-        <AdminTabs items={items} label={t("admin.tabsLabel")} />
-        {children}
+        <div className="admin-shell">
+          <AdminTabs items={items} label={t("admin.tabsLabel")} />
+          <div className="admin-main">{children}</div>
+        </div>
       </div>
     </main>
   );

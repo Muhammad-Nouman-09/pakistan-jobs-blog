@@ -37,15 +37,15 @@ export const jobFormSchema = z.object({
   source: z.string().trim().max(300, "v.too_long").optional(),
   sq: z.array(z.object({ text: z.string().trim().max(200, "v.too_long").default(""), required: checkbox.default(false) })).max(5).default([]),
   tr: z.object({ en: translation.optional(), ur: translation.optional() }),
-  intent: z.enum(["draft", "submit"]).default("draft")
+  intent: z.enum(["draft", "submit", "publish"]).default("draft")
 }).superRefine((v, ctx) => {
   const add = (message: string, path: (string | number)[]) => ctx.addIssue({ code: "custom", message, path });
   if (v.salary_min != null && v.salary_max != null && v.salary_min > v.salary_max) add("v.salary_range", ["salary_max"]);
   const main = v.tr[v.default_language];
   if (!main || main.title.length < 3) add("v.title_required", ["tr", v.default_language, "title"]);
-  if (v.application_method === "external_url" && !v.external_url && v.intent === "submit") add("v.external_required", ["external_url"]);
-  if (v.application_method === "external_email" && !v.external_email && v.intent === "submit") add("v.external_required", ["external_email"]);
-  if (v.intent === "submit") {
+  if (v.application_method === "external_url" && !v.external_url && v.intent !== "draft") add("v.external_required", ["external_url"]);
+  if (v.application_method === "external_email" && !v.external_email && v.intent !== "draft") add("v.external_required", ["external_email"]);
+  if (v.intent !== "draft") {
     if (!main || main.description.length < 30) add("v.content_required", ["tr", v.default_language, "description"]);
     if (!v.deadline || v.deadline < todayPK()) add("v.deadline_past", ["deadline"]);
   }

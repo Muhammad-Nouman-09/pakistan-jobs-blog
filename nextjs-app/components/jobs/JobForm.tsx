@@ -168,6 +168,7 @@ export default function JobForm({ locale, t, area, job, companies, categories, c
         <p className="row-actions">
           <button className="btn btn-outline" type="submit" name="intent" value="draft">{t("jobform.saveDraft")}</button>
           <button className="btn btn-dark" type="submit" name="intent" value="submit">{t("jobform.saveSubmit")}</button>
+          {area === "admin" && <button className="btn btn-green" type="submit" name="intent" value="publish">{t("jobform.savePublish")}</button>}
         </p>
         <p className="muted">{job && (job.status === "approved" || job.status === "expired") ? t("jobform.revisionNote") : t("jobform.reviewNote")}</p>
       </fieldset>

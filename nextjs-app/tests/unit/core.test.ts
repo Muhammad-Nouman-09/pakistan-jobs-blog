@@ -174,6 +174,14 @@ describe("job form validation", () => {
     expect(bad({ vacancies: "0" })).toBe(false);
     expect(bad({ employment_type: "dictator" })).toBe(false);
   });
+  it("admin 'publish' intent is validated exactly like 'submit' (content, deadline, external link)", () => {
+    const bad = (o: object) => jobFormSchema.safeParse({ ...base, intent: "publish", ...o }).success;
+    expect(jobFormSchema.safeParse({ ...base, intent: "publish" }).success).toBe(true);
+    expect(bad({ tr: { en: { title: "Valid title", description: "short" } } })).toBe(false);
+    expect(bad({ deadline: "" })).toBe(false);
+    expect(bad({ application_method: "external_url", external_url: "" })).toBe(false);
+    expect(jobFormSchema.safeParse({ ...base, intent: "bogus" }).success).toBe(false);
+  });
   it("lets a draft be saved with minimal content, but still needs a title", () => {
     expect(jobFormSchema.safeParse({ ...base, intent: "draft", deadline: "", tr: { en: { title: "Draft title", description: "" } } }).success).toBe(true);
     expect(jobFormSchema.safeParse({ ...base, intent: "draft", tr: { en: { title: "", description: "" } } }).success).toBe(false);

@@ -2,6 +2,9 @@
 // native speaker before launch (tracked in context.md -> "Known issues").
 export const admin = {
   en: {
+    "admin.jobs.post": "Post a job", "admin.jobs.postHelp": "Post a job for any company. \"Save and publish\" makes it live immediately; \"Save draft\" keeps it private. Need a new company?",
+    "admin.jobs.noCompanies": "There are no companies yet. Create a company first, then post a job for it.", "admin.jobs.unverified": "not verified",
+    "admin.quick.title": "Quick actions", "admin.quick.reviewJobs": "Review pending jobs", "admin.quick.newPost": "Write a blog post",
     "admin.title": "Admin dashboard", "admin.tabsLabel": "Admin sections",
     "admin.tab.overview": "Overview", "admin.tab.jobs": "Jobs", "admin.tab.companies": "Companies", "admin.tab.users": "Users",
     "admin.tab.applications": "Applications", "admin.tab.categories": "Categories", "admin.tab.blog": "Blog",
@@ -19,7 +22,7 @@ export const admin = {
     "admin.stat.users": "Total users", "admin.stat.employers": "Employers", "admin.stat.candidates": "Candidates", "admin.stat.companies": "Companies",
     "admin.stat.pendingCompanies": "Companies awaiting verification", "admin.stat.jobs": "Total jobs", "admin.stat.pendingJobs": "Jobs awaiting review",
     "admin.stat.publishedJobs": "Live jobs (not expired)", "admin.stat.applications": "Applications", "admin.stat.clicks": "External apply clicks",
-    "admin.overview.note": "Live figures from the database. Only the owner can create administrators (npm run admin:provision).",
+    "admin.overview.note": "Live figures from the database.",
     "admin.overview.pendingJobs": "Oldest jobs awaiting review", "admin.overview.noPendingJobs": "No jobs are waiting for review.",
     "admin.overview.pendingCompanies": "Oldest companies awaiting verification", "admin.overview.noPendingCompanies": "No companies are waiting for verification.",
     "admin.overview.allPending": "Open the queue", "admin.overview.activity": "Recent activity", "admin.overview.allActivity": "All audit logs",
@@ -164,6 +167,9 @@ export const admin = {
     "admin.audit.from": "From date", "admin.audit.to": "To date"
   },
   ur: {
+    "admin.jobs.post": "نوکری شائع کریں", "admin.jobs.postHelp": "کسی بھی کمپنی کی نوکری شامل کریں۔ \"محفوظ کریں اور ابھی شائع کریں\" اسے فوراً لائیو کر دیتا ہے؛ \"مسودہ محفوظ کریں\" اسے نجی رکھتا ہے۔ نئی کمپنی چاہیے؟",
+    "admin.jobs.noCompanies": "ابھی کوئی کمپنی نہیں ہے۔ پہلے کمپنی بنائیں، پھر اس کے لیے نوکری شامل کریں۔", "admin.jobs.unverified": "غیر تصدیق شدہ",
+    "admin.quick.title": "فوری کام", "admin.quick.reviewJobs": "زیرِ جائزہ نوکریاں دیکھیں", "admin.quick.newPost": "بلاگ پوسٹ لکھیں",
     "admin.title": "ایڈمن ڈیش بورڈ", "admin.tabsLabel": "ایڈمن حصے",
     "admin.tab.overview": "جائزہ", "admin.tab.jobs": "نوکریاں", "admin.tab.companies": "کمپنیاں", "admin.tab.users": "صارفین",
     "admin.tab.applications": "درخواستیں", "admin.tab.categories": "زمرے", "admin.tab.blog": "بلاگ",
@@ -179,7 +185,7 @@ export const admin = {
     "admin.stat.users": "کل صارفین", "admin.stat.employers": "آجر", "admin.stat.candidates": "امیدوار", "admin.stat.companies": "کمپنیاں",
     "admin.stat.pendingCompanies": "تصدیق کی منتظر کمپنیاں", "admin.stat.jobs": "کل نوکریاں", "admin.stat.pendingJobs": "جائزے کی منتظر نوکریاں",
     "admin.stat.publishedJobs": "فعال نوکریاں (میعاد ختم نہیں)", "admin.stat.applications": "درخواستیں", "admin.stat.clicks": "بیرونی درخواست کلکس",
-    "admin.overview.note": "ڈیٹا بیس کے تازہ اعداد و شمار۔ ایڈمنسٹریٹر صرف مالک بنا سکتا ہے (npm run admin:provision)۔",
+    "admin.overview.note": "ڈیٹا بیس کے تازہ اعداد و شمار۔",
     "admin.overview.pendingJobs": "جائزے کی منتظر سب سے پرانی نوکریاں", "admin.overview.noPendingJobs": "کوئی نوکری جائزے کی منتظر نہیں۔",
     "admin.overview.pendingCompanies": "تصدیق کی منتظر سب سے پرانی کمپنیاں", "admin.overview.noPendingCompanies": "کوئی کمپنی تصدیق کی منتظر نہیں۔",
     "admin.overview.allPending": "قطار کھولیں", "admin.overview.activity": "حالیہ سرگرمی", "admin.overview.allActivity": "تمام آڈٹ لاگ",

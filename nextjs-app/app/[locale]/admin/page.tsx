@@ -15,20 +15,33 @@ export default async function AdminOverviewPage(props: PageProps) {
     getStats(supabase), oldestPendingJobs(supabase, 5), oldestPendingCompanies(supabase, 5), recentAudit(supabase, 10)
   ]);
   const n = (v: number | undefined) => formatNumber(v ?? 0, locale);
-  const cards: [string, number | undefined][] = [
-    ["admin.stat.users", stats?.users], ["admin.stat.employers", stats?.employers], ["admin.stat.candidates", stats?.candidates],
-    ["admin.stat.companies", stats?.companies], ["admin.stat.pendingCompanies", stats?.pending_companies],
-    ["admin.stat.jobs", stats?.jobs], ["admin.stat.pendingJobs", stats?.pending_jobs], ["admin.stat.publishedJobs", stats?.published_jobs],
-    ["admin.stat.applications", stats?.applications], ["admin.stat.clicks", stats?.external_clicks]
+  // [label key, value, link, needs attention]
+  const cards: [string, number | undefined, string, boolean][] = [
+    ["admin.stat.pendingJobs", stats?.pending_jobs, path("/jobs?status=pending_review"), true],
+    ["admin.stat.pendingCompanies", stats?.pending_companies, path("/companies"), true],
+    ["admin.stat.jobs", stats?.jobs, path("/jobs?status=all"), false], ["admin.stat.publishedJobs", stats?.published_jobs, path("/jobs?status=approved"), false],
+    ["admin.stat.companies", stats?.companies, path("/companies"), false], ["admin.stat.applications", stats?.applications, path("/applications"), false],
+    ["admin.stat.users", stats?.users, path("/users"), false], ["admin.stat.employers", stats?.employers, path("/users?role=employer"), false],
+    ["admin.stat.candidates", stats?.candidates, path("/users?role=job_seeker"), false], ["admin.stat.clicks", stats?.external_clicks, path("/reports"), false]
   ];
   return (
     <>
       {!isConfigured() && <SetupNotice t={t} />}
       <Flash params={sp} t={t} />
+      <section className="panel" aria-labelledby="quick-actions">
+        <h2 id="quick-actions">{t("admin.quick.title")}</h2>
+        <div className="row-actions">
+          <Link className="btn btn-green" href={path("/jobs/new")}>+ {t("admin.jobs.post")}</Link>
+          <Link className="btn btn-outline" href={path("/jobs")}>{t("admin.quick.reviewJobs")}{stats?.pending_jobs ? ` (${n(stats.pending_jobs)})` : ""}</Link>
+          <Link className="btn btn-outline" href={path("/companies/new")}>+ {t("admin.company.create")}</Link>
+          <Link className="btn btn-outline" href={path("/blog/new")}>+ {t("admin.quick.newPost")}</Link>
+          <Link className="btn btn-outline" href={path("/users")}>{t("admin.tab.users")}</Link>
+        </div>
+      </section>
       <p className="muted">{t("admin.overview.note")}</p>
       <div className="dash-grid">
-        {cards.map(([key, v]) => (
-          <div className="stat-card" key={key}><b>{n(v)}</b><span>{t(key)}</span></div>
+        {cards.map(([key, v, href, attention]) => (
+          <Link className={`stat-card stat-link${attention && v ? " attention" : ""}`} href={href} key={key}><b>{n(v)}</b><span>{t(key)}</span></Link>
         ))}
       </div>
 
