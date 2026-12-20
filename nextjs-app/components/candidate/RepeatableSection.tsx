@@ -32,7 +32,8 @@ export default function RepeatableSection({ name, fields, initial, max, labels }
   const uid = useId();
   const nextId = useRef(0);
   const make = (values: Record<string, string> = {}): Row => ({ id: nextId.current++, values });
-  const [rows, setRows] = useState<Row[]>(() => (initial.length ? initial.slice(0, max) : [{}]).map((v) => make(v)));
+  // Empty sections start with no rows (a blank spare row's `required` inputs would block saving the whole form).
+  const [rows, setRows] = useState<Row[]>(() => initial.slice(0, max).map((v) => make(v)));
 
   return (
     <div>

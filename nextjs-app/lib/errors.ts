@@ -15,7 +15,8 @@ export type ErrorLike = { message?: string; code?: string } | null | undefined;
 
 export function errorCode(e: ErrorLike): string {
   const msg = e?.message ?? "";
-  const hit = KNOWN.find((k) => msg === k || msg.includes(k));
+  // Exact match first: "forbidden" is a substring of "forbidden_job_change" etc.
+  const hit = KNOWN.find((k) => msg === k) ?? KNOWN.find((k) => msg.includes(k));
   if (hit) return hit;
   if (e?.code === "42501" || /row-level security|permission denied/i.test(msg)) return "forbidden";
   if (e?.code === "23505") return "duplicate";

@@ -3,7 +3,7 @@
 export const publicSite = {
   en: {
     "ads.label": "Advertisement",
-    "meta.defaultTitle": "Pakistan Jobs Blog — Govt & Private Jobs in Pakistan",
+    "meta.defaultTitle": "E-commerce Job Hub — Govt & Private Jobs in Pakistan",
     "meta.defaultDescription": "Government and private jobs in Pakistan from verified employers, reviewed before publication, with real last dates and clear ways to apply.",
     "blog.cat.career-guides": "Career Guides", "blog.cat.interview-preparation": "Interview Preparation", "blog.cat.resume-writing": "Resume Writing",
     "blog.cat.salary-guides": "Salary Guides", "blog.cat.education-guides": "Education Guides", "blog.cat.job-search-tips": "Job Search Tips",
@@ -57,7 +57,7 @@ export const publicSite = {
     "blog.sub": "Practical guides for job seekers in Pakistan.", "blog.categories": "Article categories", "blog.none": "No articles in this language yet.",
     "blog.updated": "Updated {date}", "blog.backToAll": "All articles",
 
-    "contact.title": "Contact Us", "contact.metaDescription": "Contact the Pakistan Jobs team — report a wrong deadline, a suspicious job ad or ask a question.",
+    "contact.title": "Contact Us", "contact.metaDescription": "Contact the E-commerce Job Hub team — report a wrong deadline, a suspicious job ad or ask a question.",
     "contact.intro": "Found a wrong deadline? Spotted a suspicious ad? Have a question about a listing or your account? Send us a message.",
     "contact.safe": "Please never send money, bank details or passwords to anyone about a job. This form is for messages only.",
     "contact.name": "Your name", "contact.email": "Your email", "contact.subject": "Subject", "contact.message": "Message",
@@ -66,7 +66,7 @@ export const publicSite = {
   } as Record<string, string>,
   ur: {
     "ads.label": "اشتہار",
-    "meta.defaultTitle": "پاکستان جابز بلاگ — پاکستان میں سرکاری اور نجی نوکریاں",
+    "meta.defaultTitle": "E-commerce Job Hub — پاکستان میں سرکاری اور نجی نوکریاں",
     "meta.defaultDescription": "تصدیق شدہ آجروں کی طرف سے پاکستان میں سرکاری اور نجی نوکریاں، شائع ہونے سے پہلے جانچ شدہ، حقیقی آخری تاریخوں اور درخواست دینے کے واضح طریقوں کے ساتھ۔",
     "blog.cat.career-guides": "کیریئر گائیڈز", "blog.cat.interview-preparation": "انٹرویو کی تیاری", "blog.cat.resume-writing": "ریزیومے لکھنا",
     "blog.cat.salary-guides": "تنخواہ گائیڈز", "blog.cat.education-guides": "تعلیمی گائیڈز", "blog.cat.job-search-tips": "ملازمت تلاش کرنے کے مشورے",
@@ -120,7 +120,7 @@ export const publicSite = {
     "blog.sub": "پاکستان میں ملازمت کے خواہشمندوں کے لیے عملی رہنمائی۔", "blog.categories": "مضامین کے زمرے", "blog.none": "اس زبان میں ابھی کوئی مضمون نہیں۔",
     "blog.updated": "اپ ڈیٹ: {date}", "blog.backToAll": "تمام مضامین",
 
-    "contact.title": "رابطہ کریں", "contact.metaDescription": "پاکستان جابز کی ٹیم سے رابطہ کریں — غلط آخری تاریخ، مشکوک اشتہار کی اطلاع دیں یا سوال پوچھیں۔",
+    "contact.title": "رابطہ کریں", "contact.metaDescription": "E-commerce Job Hub کی ٹیم سے رابطہ کریں — غلط آخری تاریخ، مشکوک اشتہار کی اطلاع دیں یا سوال پوچھیں۔",
     "contact.intro": "کوئی غلط آخری تاریخ ملی؟ کوئی مشکوک اشتہار دیکھا؟ کسی اشتہار یا اپنے اکاؤنٹ کے بارے میں سوال ہے؟ ہمیں پیغام بھیجیں۔",
     "contact.safe": "براہ کرم نوکری کے سلسلے میں کسی کو پیسے، بینک کی تفصیلات یا پاس ورڈ ہرگز نہ بھیجیں۔ یہ فارم صرف پیغامات کے لیے ہے۔",
     "contact.name": "آپ کا نام", "contact.email": "آپ کا ای میل", "contact.subject": "موضوع", "contact.message": "پیغام",

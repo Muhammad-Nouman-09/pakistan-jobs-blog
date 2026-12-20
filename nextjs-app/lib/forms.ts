@@ -8,8 +8,11 @@ import type { z } from "zod";
  */
 export function formToObject(fd: FormData): Record<string, any> {
   const out: Record<string, any> = {};
-  for (const [rawKey, value] of fd.entries()) {
-    if (typeof value !== "string") continue;
+  for (const [rawKey, raw] of fd.entries()) {
+    if (typeof raw !== "string") continue;
+    // Browsers send textarea line breaks as CRLF but count them as one character for maxLength: normalise so a
+    // text that fits the field also fits the server-side .max() check.
+    const value = raw.replace(/\r\n?/g, "\n");
     if (rawKey.startsWith("$ACTION")) continue;   // Next server-action bookkeeping fields
     const parts = rawKey.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
     if (parts.some((p) => p === "__proto__" || p === "constructor" || p === "prototype")) continue;

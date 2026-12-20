@@ -2,7 +2,7 @@
 export const auth = {
   en: {
     "auth.loginTitle": "Sign In", "auth.loginSub": "Job seekers, employers and administrators sign in here.",
-    "auth.password": "Password", "auth.forgotLink": "Forgot your password?", "auth.noAccount": "New here?",
+    "auth.password": "Password", "auth.forgotLink": "Forgot your password?", "auth.resendLink": "Didn't get the confirmation email?", "auth.noAccount": "New here?",
     "auth.registerTitle": "Join Free", "auth.registerSub": "Create a free account. We will email you a link to confirm your address before you can sign in.",
     "auth.fullName": "Full name", "auth.passwordHint": "At least 10 characters, with a letter and a digit.",
     "auth.iAm": "I am a…", "auth.roleSeeker": "Job Seeker — looking for work", "auth.roleEmployer": "Employer — I want to post jobs",
@@ -16,11 +16,12 @@ export const auth = {
     "auth.checkEmailTitle": "Check your email", "auth.checkEmailText": "We sent you a confirmation link. Open it to activate your account, then sign in. If you don't see it, check your spam folder.",
     "auth.resendTitle": "Didn't get it?", "auth.resend": "Resend confirmation email", "auth.confirmationResent": "If that address is waiting for confirmation, we have sent the link again.",
     "auth.emailConfirmed": "Email confirmed. You can sign in now.",
+    "auth.confirmedElsewhere": "Your email is probably confirmed. Please sign in. If sign-in says it isn't confirmed, request a new link.",
     "auth.suspendedTitle": "Account suspended", "auth.suspendedText": "Your account has been suspended. If you think this is a mistake, please contact us."
   },
   ur: {
     "auth.loginTitle": "سائن اِن", "auth.loginSub": "ملازمت کے خواہاں، آجر اور ایڈمنسٹریٹر یہاں سائن اِن کریں۔",
-    "auth.password": "پاس ورڈ", "auth.forgotLink": "پاس ورڈ بھول گئے؟", "auth.noAccount": "نئے ہیں؟",
+    "auth.password": "پاس ورڈ", "auth.forgotLink": "پاس ورڈ بھول گئے؟", "auth.resendLink": "تصدیقی ای میل نہیں ملی؟", "auth.noAccount": "نئے ہیں؟",
     "auth.registerTitle": "مفت رجسٹر ہوں", "auth.registerSub": "مفت اکاؤنٹ بنائیں۔ سائن اِن سے پہلے ہم آپ کے ای میل پتے کی تصدیق کے لیے ایک لنک بھیجیں گے۔",
     "auth.fullName": "پورا نام", "auth.passwordHint": "کم از کم 10 حروف، جن میں ایک حرف اور ایک ہندسہ ہو۔",
     "auth.iAm": "میں ہوں…", "auth.roleSeeker": "ملازمت کا خواہاں — کام تلاش کر رہا ہوں", "auth.roleEmployer": "آجر — نوکریاں شائع کرنا چاہتا ہوں",
@@ -34,6 +35,7 @@ export const auth = {
     "auth.checkEmailTitle": "اپنا ای میل دیکھیں", "auth.checkEmailText": "ہم نے آپ کو تصدیقی لنک بھیجا ہے۔ اکاؤنٹ فعال کرنے کے لیے اسے کھولیں اور پھر سائن اِن کریں۔ اگر نظر نہ آئے تو اسپیم فولڈر دیکھیں۔",
     "auth.resendTitle": "نہیں ملا؟", "auth.resend": "تصدیقی ای میل دوبارہ بھیجیں", "auth.confirmationResent": "اگر وہ پتہ تصدیق کا منتظر ہے تو ہم نے لنک دوبارہ بھیج دیا ہے۔",
     "auth.emailConfirmed": "ای میل کی تصدیق ہو گئی۔ اب آپ سائن اِن کر سکتے ہیں۔",
+    "auth.confirmedElsewhere": "آپ کا ای میل غالباً تصدیق ہو چکا ہے۔ براہ کرم سائن اِن کریں۔ اگر سائن اِن میں تصدیق نہ ہونے کا پیغام آئے تو نیا لنک منگوائیں۔",
     "auth.suspendedTitle": "اکاؤنٹ معطل", "auth.suspendedText": "آپ کا اکاؤنٹ معطل کر دیا گیا ہے۔ اگر آپ کو لگتا ہے کہ یہ غلطی ہے تو براہ کرم ہم سے رابطہ کریں۔"
   }
 };

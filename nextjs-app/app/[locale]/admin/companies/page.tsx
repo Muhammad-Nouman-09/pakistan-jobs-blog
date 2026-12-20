@@ -20,7 +20,7 @@ export default async function AdminCompaniesPage(props: PageProps) {
     <>
       <Flash params={sp} t={t} />
       <p className="row-actions">
-        <Link className="btn btn-green btn-small" href={path("/companies/new")}>{t("admin.company.create")}</Link>
+        <Link className="btn btn-accent btn-small" href={path("/companies/new")}>{t("admin.company.create")}</Link>
       </p>
       <Filters action={path("/companies")} t={t}>
         <SelectField id="co-status" name="status" label={t("admin.company.verification")} value={status}

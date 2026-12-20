@@ -97,7 +97,7 @@ export default async function CandidateOverview(props: PageProps) {
       <section className="panel" aria-labelledby="ov-links">
         <h2 id="ov-links">{t("candidate.overview.quickLinks")}</h2>
         <div className="row-actions">
-          <Link className="btn btn-green btn-small" href={localePath(locale, "/jobs")}>{t("nav.findJobs")}</Link>
+          <Link className="btn btn-accent btn-small" href={localePath(locale, "/jobs")}>{t("nav.findJobs")}</Link>
           <Link className="btn btn-outline btn-small" href={p("/profile")}>{t("candidate.nav.profile")}</Link>
           <Link className="btn btn-outline btn-small" href={p("/resumes/new")}>{t("candidate.resumes.new")}</Link>
           <Link className="btn btn-outline btn-small" href={p("/applications")}>{t("candidate.nav.applications")}</Link>

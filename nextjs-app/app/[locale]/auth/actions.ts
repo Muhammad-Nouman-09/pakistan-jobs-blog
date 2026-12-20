@@ -11,6 +11,13 @@ import { ensureEnvAdminAccount, matchesConfiguredAdminEmail } from "@/lib/auth/e
 
 const loc = (v: unknown): Locale => (isLocale(v) ? v : DEFAULT_LOCALE);
 
+/** Login page to land on after confirming the e-mail, keeping a same-site target (e.g. an invitation link). */
+function loginAfterConfirm(locale: Locale, next: unknown): string {
+  const login = localePath(locale, "/auth/login");
+  const target = safeNext(typeof next === "string" ? next : null, "");
+  return target ? `${login}?next=${encodeURIComponent(target)}` : login;
+}
+
 export async function signOutAction(fd: FormData) {
   const locale = loc(fd.get("locale"));
   const supabase = await createClient();
@@ -48,14 +55,20 @@ export async function loginAction(fd: FormData) {
     // Same message for unknown e-mail and wrong password (no account enumeration).
     redirectWith(back, { error: /not confirmed/i.test(error?.message ?? "") ? "err.email_not_confirmed" : "err.invalid_credentials" });
   }
-  const { data: profile } = await supabase.from("profiles").select("role,status").eq("id", data.user.id).maybeSingle();
+  const isEnvAdmin = matchesConfiguredAdminEmail(p.data.email) && p.data.password === (process.env.ADMIN_PASSWORD ?? "");
+  let { data: profile } = await supabase.from("profiles").select("role,status").eq("id", data.user.id).maybeSingle();
+  // The configured admin may have registered normally first (same password): promote that account too.
+  if (profile && profile.role !== "admin" && isEnvAdmin && (await ensureEnvAdminAccount()).ok) {
+    ({ data: profile } = await supabase.from("profiles").select("role,status").eq("id", data.user.id).maybeSingle());
+  }
   if (!profile) redirectWith(back, { error: "err.generic" });
   if (profile.status === "suspended") {
     await supabase.auth.signOut();
     redirect(localePath(locale, "/auth/suspended"));
   }
   const fallback = localePath(locale, dashboardPath(profile.role));
-  const next = safeNext(typeof o.next === "string" ? o.next : null, fallback);
+  // The language may have been switched on the login page: move the target into the chosen language.
+  const next = safeNext(typeof o.next === "string" ? o.next : null, fallback).replace(/^\/(en|ur)(?=[/?#]|$)/, `/${locale}`);
   redirect(next.startsWith(`/${locale}/`) || next === `/${locale}` ? next : fallback);
 }
 
@@ -75,7 +88,7 @@ export async function registerAction(fd: FormData) {
     options: {
       // `role` is only a REQUEST. The database trigger whitelists it (employer | job_seeker); admin is impossible.
       data: { full_name: p.data.full_name, role: p.data.role },
-      emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(localePath(locale, "/auth/login"))}`
+      emailRedirectTo: `${siteUrl()}/auth/callback?next=${encodeURIComponent(loginAfterConfirm(locale, o.next))}`
     }
   });
   if (error && !/already|registered/i.test(error.message)) redirectWith(back, { error: "err.signup_failed" });

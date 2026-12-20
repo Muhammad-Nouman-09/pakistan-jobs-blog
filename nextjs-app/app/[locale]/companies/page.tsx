@@ -8,7 +8,8 @@ import { localePath } from "@/lib/i18n/config";
 import { pageCtx, type PageProps } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { listCompanies } from "@/lib/services/public";
-import { initials, one, pageParam, publicStorageUrl } from "@/lib/utils";
+import { initials, one, pageParam, publicStorageUrl, withoutPage } from "@/lib/utils";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -25,6 +26,7 @@ export default async function CompaniesPage(props: PageProps) {
   const q = (one(sp.q) ?? "").trim().slice(0, 80);
   const page = pageParam(sp.page);
   const { rows, total, configured } = await listCompanies(q || undefined, page, PER_PAGE);
+  if (!rows.length && page > 1) redirect(withoutPage(l("/companies"), sp));
   return (
     <main className="section">
       <div className="container">

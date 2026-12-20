@@ -95,6 +95,8 @@ export async function getCompanyBySlug(slug: string): Promise<PublicCompany | nu
 }
 
 // ---------------------------------------------------------------------------------------------- blog
+/** "now" rounded down to the minute: keeps query urls stable so the 60 s fetch cache is actually reused. */
+export const nowMinute = () => new Date(Math.floor(Date.now() / 60000) * 60000).toISOString();
 export interface BlogTranslation { locale: Locale; slug: string; title: string; excerpt: string; content: string; seo_title: string | null; seo_description: string | null; updated_at: string }
 export interface BlogPost {
   id: string; published_at: string; updated_at: string; featured_image_path: string | null;
@@ -106,8 +108,9 @@ export async function listPosts(locale: Locale, category: string | undefined, pa
   const supabase = createAnonClient();
   if (!supabase) return { rows: [] as BlogPost[], total: 0, configured: false };
   // Only posts that have a translation in this locale are listed (no pretending a translation exists).
-  let q = supabase.from("blog_posts").select(`${POST_SELECT}`, { count: "exact" })
-    .eq("status", "published").lte("published_at", new Date().toISOString())
+  // `has_tr` is a filter-only inner join: posts without this locale are excluded IN the query, so count and paging match.
+  let q = supabase.from("blog_posts").select(`${POST_SELECT},has_tr:blog_post_translations!inner(locale)`, { count: "exact" })
+    .eq("status", "published").eq("has_tr.locale", locale).lte("published_at", nowMinute())
     .order("published_at", { ascending: false });
   if (category) {
     const { data: cat } = await supabase.from("blog_categories").select("id").eq("slug", category).maybeSingle();
@@ -115,17 +118,19 @@ export async function listPosts(locale: Locale, category: string | undefined, pa
     q = q.eq("category_id", cat.id);
   }
   const { data, count } = await q.range((page - 1) * size, page * size - 1);
-  const rows = ((data ?? []) as unknown as BlogPost[]).filter((p) => p.blog_post_translations.some((t) => t.locale === locale));
+  const rows = (data ?? []) as unknown as BlogPost[];
   return { rows, total: count ?? rows.length, configured: true };
 }
 
 /** Finds a published post by slug in ANY language (so a language switch can land on the translation that exists). */
-export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
+export async function getPostBySlug(slug: string, locale?: Locale): Promise<BlogPost | null> {
   const supabase = createAnonClient();
   if (!supabase) return null;
-  const { data: hit } = await supabase.from("blog_post_translations").select("post_id").eq("slug", slug).limit(1).maybeSingle();
+  // Slugs are unique per language only: prefer the post whose slug is in the requested language.
+  const { data: hits } = await supabase.from("blog_post_translations").select("post_id,locale").eq("slug", slug).limit(5);
+  const hit = (hits ?? []).find((h) => h.locale === locale) ?? (hits ?? [])[0];
   if (!hit) return null;
-  const { data } = await supabase.from("blog_posts").select(POST_SELECT).eq("id", hit.post_id).eq("status", "published").lte("published_at", new Date().toISOString()).maybeSingle();
+  const { data } = await supabase.from("blog_posts").select(POST_SELECT).eq("id", hit.post_id).eq("status", "published").lte("published_at", nowMinute()).maybeSingle();
   return (data as unknown as BlogPost | null) ?? null;
 }
 

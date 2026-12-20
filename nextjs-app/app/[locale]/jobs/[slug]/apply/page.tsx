@@ -129,7 +129,7 @@ export default async function ApplyPage(props: PageProps<{ slug: string }>) {
 
           <p className="muted" style={{ marginTop: 20 }}>{t("candidate.apply.consent")}</p>
           <p className="row-actions">
-            <button className="btn btn-green" type="submit">{t("candidate.apply.submit")}</button>
+            <button className="btn btn-accent" type="submit">{t("candidate.apply.submit")}</button>
             <Link className="btn btn-outline" href={jobUrl}>{t("action.cancel")}</Link>
           </p>
         </form>

@@ -10,14 +10,16 @@ import { pageCtx, type PageProps } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteOrganizationJsonLd, websiteJsonLd } from "@/lib/seo/jsonld";
 import { getFacets, listPosts, searchJobs, translationFor } from "@/lib/services/public";
+import { siteDefaults } from "@/lib/services/settings";
 import { formatNumber } from "@/lib/utils";
 
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = createT(locale === "ur" ? "ur" : "en");
-  return pageMetadata({ locale: locale === "ur" ? "ur" : "en", path: "/", title: t("meta.defaultTitle"), description: t("meta.defaultDescription") });
+  const lang = locale === "ur" ? "ur" : "en";
+  const d = await siteDefaults(lang, createT(lang));
+  return pageMetadata({ locale: lang, path: "/", title: d.title, description: d.description, image: d.ogImage });
 }
 
 export default async function Home(props: PageProps) {
@@ -43,12 +45,12 @@ export default async function Home(props: PageProps) {
           <p className="hero-label">{t("home.lookingFor")} <span className="accent">{t("home.work")}</span></p>
           <form className="search-pill" action={l("/jobs")} method="get" role="search">
             <input type="search" name="q" placeholder={t("home.searchPlaceholder")} aria-label={t("home.searchLabel")} maxLength={100} />
-            <button className="btn btn-dark" type="submit">{t("home.searchButton")}</button>
+            <button className="btn btn-accent" type="submit">{t("home.searchButton")}</button>
           </form>
           <p className="hero-hint">{t("home.searchHint")}</p>
           <p className="hero-label">{t("home.hiring")} <span className="accent">{t("home.postHere")}</span></p>
           <div className="post-pill">
-            <Link className="btn btn-green" style={{ width: "100%" }} href={l("/auth/register?role=employer")}>{t("nav.postJob")}</Link>
+            <Link className="btn btn-dark" style={{ width: "100%" }} href={l("/auth/register?role=employer")}>{t("nav.postJob")}</Link>
           </div>
           <div className="stats">
             <div className="stat"><b>{formatNumber(facets.totals.jobs, locale)}</b><span>{t("home.statJobs")}</span></div>

@@ -76,7 +76,7 @@ export default async function JobDetailPage(props: PageProps<{ slug: string }>) 
 
   return (
     <main className="section">
-      <JsonLd data={jobPostingJsonLd(job, locale, { title: tr.title, description: [tr.description, tr.responsibilities, tr.requirements, tr.benefits].filter(Boolean).join("\n\n") })} />
+      <JsonLd data={jobPostingJsonLd(job, tr.locale, { title: tr.title, description: [tr.description, tr.responsibilities, tr.requirements, tr.benefits].filter(Boolean).join("\n\n") })} />
       <JsonLd data={breadcrumbJsonLd(crumbs, locale)} />
       <div className="container">
         <Breadcrumbs t={t} items={[{ label: t("nav.home"), href: l("/") }, { label: t("nav.jobs"), href: l("/jobs") }, { label: tr.title }]} />
@@ -119,14 +119,14 @@ export default async function JobDetailPage(props: PageProps<{ slug: string }>) 
             {closed ? <p>{t("job.closedNotice")}</p> : job.application_method === "internal" ? (
               <>
                 <p>{t("job.applyInternalText")}</p>
-                <p><Link className="btn btn-green" href={l(`/jobs/${job.slug}/apply`)}>{t("job.applyNow")}</Link></p>
+                <p><Link className="btn btn-accent" href={l(`/jobs/${job.slug}/apply`)}>{t("job.applyNow")}</Link></p>
               </>
             ) : job.application_method === "external_url" && isWebUrl(job.external_url) ? (
               <>
                 <p>{t("job.applyExternalText")}</p>
                 <form action={externalApplyAction}>
                   <input type="hidden" name="locale" value={locale} /><input type="hidden" name="ref" value={job.ref_no} /><input type="hidden" name="kind" value="url" />
-                  <button className="btn btn-green" type="submit">{t("job.applyExternalButton")}</button>
+                  <button className="btn btn-accent" type="submit">{t("job.applyExternalButton")}</button>
                 </form>
                 <p className="muted">{t("job.externalNotTracked")}</p>
               </>
@@ -134,11 +134,11 @@ export default async function JobDetailPage(props: PageProps<{ slug: string }>) 
               <>
                 <p>{t("job.applyEmailText")}</p>
                 {showEmail ? (
-                  <p><a className="btn btn-green" href={`mailto:${job.external_email}`}><span className="ltr">{job.external_email}</span></a></p>
+                  <p><a className="btn btn-accent" href={`mailto:${job.external_email}`}><span className="ltr">{job.external_email}</span></a></p>
                 ) : (
                   <form action={externalApplyAction}>
                     <input type="hidden" name="locale" value={locale} /><input type="hidden" name="ref" value={job.ref_no} /><input type="hidden" name="kind" value="email" />
-                    <button className="btn btn-green" type="submit">{t("job.showEmail")}</button>
+                    <button className="btn btn-accent" type="submit">{t("job.showEmail")}</button>
                   </form>
                 )}
                 <p className="muted">{t("job.externalNotTracked")}</p>
@@ -147,7 +147,7 @@ export default async function JobDetailPage(props: PageProps<{ slug: string }>) 
             {!closed && (
               <form action={toggleSaveJobAction} style={{ marginTop: 12 }}>
                 <input type="hidden" name="locale" value={locale} /><input type="hidden" name="job_id" value={job.job_id} />
-                <input type="hidden" name="return_to" value={l(`/jobs/${job.slug}`)} />
+                <input type="hidden" name="return_to" value={l(`/jobs/${job.slug}`)} /><input type="hidden" name="mode" value="save" />
                 <button className="btn btn-outline btn-small" type="submit">{t("job.saveJob")}</button>
               </form>
             )}

@@ -13,7 +13,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
 import { getFacets, JOBS_PER_PAGE, searchJobs, type JobSearchParams } from "@/lib/services/public";
 import { EMPLOYMENT_TYPES, WORKPLACE_TYPES } from "@/lib/types";
-import { daysLeft, formatDate, one, pageParam } from "@/lib/utils";
+import { daysLeft, formatDate, one, pageParam, withoutPage } from "@/lib/utils";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -46,6 +47,7 @@ export default async function JobsPage(props: PageProps) {
   const [{ rows, total, configured, error }, facets, soon] = await Promise.all([
     searchJobs(params, locale), getFacets(locale), searchJobs({ sort: "deadline", pageSize: 6 }, locale)
   ]);
+  if (!rows.length && !error && (params.page ?? 1) > 1) redirect(withoutPage(l("/jobs"), sp));
   const keep: Record<string, string | undefined> = {
     q: params.q, category: params.category, province: params.province, city: params.city, type: params.employment,
     workplace: params.workplace, sector: params.sector, salary: params.salaryMin ? String(params.salaryMin) : undefined, sort: params.sort

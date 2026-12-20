@@ -20,7 +20,7 @@ export default async function AdminJobEdit(props: PageProps<{ id: string }>) {
   const job = await loadJobForEdit(supabase, params.id);
   if (!job) notFound();
   const [categories, { data: company }] = await Promise.all([
-    loadCategories(supabase),
+    loadCategories(supabase, job.category_id),
     supabase.from("companies").select("id,name").eq("id", job.company_id).maybeSingle()
   ]);
   return (

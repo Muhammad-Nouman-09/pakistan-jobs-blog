@@ -20,7 +20,7 @@ export default async function EditJobPage(props: PageProps<{ id: string }>) {
   const membership = memberships.find((m) => m.company.id === job.company_id);
   // Viewers (and anyone without recruiting rights) only get the read-only job page.
   if (!membership || !canRecruit(membership.role)) redirect(localePath(locale, `/employer/jobs/${id}`));
-  const categories = await loadCategories(supabase);
+  const categories = await loadCategories(supabase, job.category_id);
   const title = pickTranslation(job.translations, locale, job.default_language)?.title ?? "—";
   const locked = job.status === "pending_review" || job.status === "archived";
 

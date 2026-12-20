@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: PageProps) {
 export default async function RegisterPage(props: PageProps) {
   const { locale, t, sp } = await pageCtx(props);
   const role = one(sp.role) === "employer" ? "employer" : "job_seeker";
+  const next = one(sp.next) ?? "";
   return (
     <main className="section">
       <div className="container">
@@ -27,6 +28,7 @@ export default async function RegisterPage(props: PageProps) {
           <Flash params={sp} t={t} />
           <form action={registerAction}>
             <input type="hidden" name="locale" value={locale} />
+            <input type="hidden" name="next" value={next} />
             <label htmlFor="full_name">{t("auth.fullName")} *</label>
             <input id="full_name" name="full_name" autoComplete="name" required minLength={2} maxLength={120} />
             <label htmlFor="email">{t("common.email")} *</label>
@@ -40,10 +42,10 @@ export default async function RegisterPage(props: PageProps) {
               <option value="employer">{t("auth.roleEmployer")}</option>
             </select>
             <p><label><input type="checkbox" name="accept_terms" required /> {t("auth.acceptTerms")} <Link href={localePath(locale, "/terms")}>{t("footer.terms")}</Link> / <Link href={localePath(locale, "/privacy")}>{t("footer.privacy")}</Link></label></p>
-            <p><button className="btn btn-green btn-block" type="submit">{t("auth.createAccount")}</button></p>
+            <p><button className="btn btn-accent btn-block" type="submit">{t("auth.createAccount")}</button></p>
           </form>
           <p className="muted">{t("auth.employerNote")}</p>
-          <p className="muted">{t("auth.haveAccount")} <Link href={localePath(locale, "/auth/login")}>{t("nav.signIn")}</Link></p>
+          <p className="muted">{t("auth.haveAccount")} <Link href={localePath(locale, "/auth/login") + (next ? `?next=${encodeURIComponent(next)}` : "")}>{t("nav.signIn")}</Link></p>
         </div>
       </div>
     </main>

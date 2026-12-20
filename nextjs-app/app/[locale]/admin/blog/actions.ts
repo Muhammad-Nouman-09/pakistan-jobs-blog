@@ -52,6 +52,11 @@ export async function saveBlogPostAction(fd: FormData) {
     remaining = new Set([...have, ...upserts.map((u) => u.locale as string)]).size;
   }
   if (remaining === 0) redirectWith(back, { error: "v.title_required" });
+  // Saving goes live at once on a published post: apply the same content rule as publishing does.
+  if (existingId && upserts.some((u) => (u.content ?? "").trim().length < 30)) {
+    const { data: post } = await supabase.from("blog_posts").select("status").eq("id", existingId).maybeSingle();
+    if (post?.status === "published") redirectWith(back, { error: "admin.err.postContent" });
+  }
 
   // 3. optional featured image
   const file = fd.get("image");

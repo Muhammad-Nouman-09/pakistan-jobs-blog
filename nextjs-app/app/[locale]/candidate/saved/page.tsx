@@ -46,7 +46,7 @@ export default async function SavedJobsPage(props: PageProps) {
                 </div>
                 <div className="job-actions">
                   {j.available && j.slug && !j.closed && (
-                    <Link className="btn btn-green btn-small" href={localePath(locale, `/jobs/${j.slug}`)}>{t("action.view")}</Link>
+                    <Link className="btn btn-accent btn-small" href={localePath(locale, `/jobs/${j.slug}`)}>{t("action.view")}</Link>
                   )}
                   <form action={removeSavedJobAction}>
                     <input type="hidden" name="locale" value={locale} />

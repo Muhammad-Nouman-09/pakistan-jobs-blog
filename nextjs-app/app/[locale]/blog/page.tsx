@@ -9,7 +9,8 @@ import { localePath } from "@/lib/i18n/config";
 import { pageCtx, type PageProps } from "@/lib/page";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { listBlogCategories, listPosts, translationFor } from "@/lib/services/public";
-import { formatDate, one, pageParam, publicStorageUrl } from "@/lib/utils";
+import { formatDate, one, pageParam, publicStorageUrl, withoutPage } from "@/lib/utils";
+import { redirect } from "next/navigation";
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -26,6 +27,7 @@ export default async function BlogIndex(props: PageProps) {
   const category = (one(sp.category) ?? "").slice(0, 60) || undefined;
   const page = pageParam(sp.page);
   const [{ rows, total, configured }, cats] = await Promise.all([listPosts(locale, category, page, PER_PAGE), listBlogCategories()]);
+  if (!rows.length && page > 1) redirect(withoutPage(l("/blog"), sp));
   return (
     <main className="section">
       <div className="container">

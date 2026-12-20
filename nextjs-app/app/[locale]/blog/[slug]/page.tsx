@@ -17,7 +17,7 @@ import { formatDate, publicStorageUrl } from "@/lib/utils";
 export async function generateMetadata({ params }: PageProps<{ slug: string }>): Promise<Metadata> {
   const { locale, slug } = await params;
   if (!isLocale(locale)) return {};
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug, locale);
   const tr = post && (translationFor(post.blog_post_translations, locale) ?? post.blog_post_translations[0]);
   if (!post || !tr) return { title: createT(locale)("notFound.title"), robots: { index: false } };
   return pageMetadata({
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<{ slug: string }>):
 export default async function BlogPostPage(props: PageProps<{ slug: string }>) {
   const { locale, t, params } = await pageCtx(props);
   const l = (p: string) => localePath(locale, p);
-  const post = await getPostBySlug(params.slug);
+  const post = await getPostBySlug(params.slug, locale);
   if (!post) notFound();
   const mine = translationFor(post.blog_post_translations, locale);
   // The slug exists, but only in the other language: send visitors to the translation that really exists.
@@ -39,6 +39,8 @@ export default async function BlogPostPage(props: PageProps<{ slug: string }>) {
     const other = post.blog_post_translations[0];
     permanentRedirect(localePath(other.locale, `/blog/${other.slug}`));
   }
+  // One url per translation: a slug from the other language (e.g. kept by the language switcher) redirects.
+  if (mine.slug !== params.slug) permanentRedirect(localePath(locale, `/blog/${mine.slug}`));
   const tr = mine;
   const img = publicStorageUrl("blog-images", post.featured_image_path);
   const cat = post.blog_categories;

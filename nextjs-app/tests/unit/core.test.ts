@@ -151,6 +151,7 @@ describe("auth validation", () => {
 describe("job form validation", () => {
   const base = {
     default_language: "en", employment_type: "full_time", workplace_type: "onsite", application_method: "internal", vacancies: "2",
+    category_id: "11111111-1111-4111-8111-111111111111",
     city: "Lahore", deadline: "2099-01-01", "tr": { en: { title: "Data Analyst", description: "Analyse data and build dashboards for our team." } }, intent: "submit"
   };
   it("accepts a valid submission and builds database arguments (slug base, only filled translations)", () => {
@@ -172,6 +173,10 @@ describe("job form validation", () => {
     expect(bad({ application_method: "external_url", external_url: "" })).toBe(false);
     expect(bad({ application_method: "external_email", external_email: "nope" })).toBe(false);
     expect(bad({ vacancies: "0" })).toBe(false);
+    // submit_job_for_review() requires these, so submit must fail before the draft is saved
+    expect(bad({ category_id: "" })).toBe(false);
+    expect(bad({ city: "" })).toBe(false);
+    expect(bad({ intent: "draft", category_id: "", city: "" })).toBe(true);
     expect(bad({ employment_type: "dictator" })).toBe(false);
   });
   it("admin 'publish' intent is validated exactly like 'submit' (content, deadline, external link)", () => {

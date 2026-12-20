@@ -1,14 +1,18 @@
 import Link from "next/link";
 import type { TFunction } from "@/lib/i18n";
 import { localePath, type Locale } from "@/lib/i18n/config";
+import { getSiteSettings } from "@/lib/services/settings";
 
-export default function Footer({ locale, t }: { locale: Locale; t: TFunction }) {
+export default async function Footer({ locale, t }: { locale: Locale; t: TFunction }) {
   const l = (p: string) => localePath(locale, p);
+  const { general } = await getSiteSettings();   // social links set in Admin → Settings → General (http/https only)
   return (
     <footer>
       <div className="container footer-grid">
         <div>
-          <b>{t("site.name")}</b>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-footer.svg" alt={t("site.name")} width={200} height={60} loading="lazy" />
+
           <p>{t("footer.about")}</p>
         </div>
         <nav aria-label={t("footer.jobs")}>
@@ -32,6 +36,8 @@ export default function Footer({ locale, t }: { locale: Locale; t: TFunction }) 
           <Link href={l("/privacy")}>{t("footer.privacy")}</Link>
           <Link href={l("/terms")}>{t("footer.terms")}</Link>
           <Link href={l("/auth/login")}>{t("footer.signin")}</Link>
+          {general.facebook && <a href={general.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>}
+          {general.twitter && <a href={general.twitter} target="_blank" rel="noopener noreferrer">X (Twitter)</a>}
         </nav>
       </div>
       <div className="container">

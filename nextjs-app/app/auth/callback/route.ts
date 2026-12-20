@@ -27,7 +27,13 @@ export async function GET(request: NextRequest) {
   let ok = false;
   if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
   else if (tokenHash && type) ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
-  if (!ok) return fail;
+  if (!ok) {
+    // PKCE sign-up links: Supabase confirms the address BEFORE redirecting here with ?code=. The exchange then
+    // fails only because the link was opened in another browser/app (no code-verifier cookie), so the
+    // account is usually confirmed already — send people to sign in instead of claiming the link expired.
+    if (code && !next.includes("/auth/reset")) return NextResponse.redirect(`${origin}/${locale}/auth/login?msg=auth.confirmedElsewhere`);
+    return fail;
+  }
 
   // After confirming an address, send people to sign in (or onward to the password-reset form).
   const target = next.includes("/auth/reset") ? next : `${next}${next.includes("?") ? "&" : "?"}msg=auth.emailConfirmed`;

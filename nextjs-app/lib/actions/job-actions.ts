@@ -29,7 +29,14 @@ export async function saveJobAction(fd: FormData) {
   }
 
   if (!(await rateLimit("job-save", { ...LIMITS.write, identifier: user.id }))) back({ error: "err.rate_limited" });
-  const p = parseWith(jobFormSchema, o);
+  let p = parseWith(jobFormSchema, o);
+  // Submit/publish failed a check that only applies to submitting (description, deadline, category, city…):
+  // save it as a draft anyway so nothing the user typed is lost, then send them to the edit page with the error.
+  let submitError: string | undefined;
+  if (!p.ok && o.intent !== "draft") {
+    const asDraft = parseWith(jobFormSchema, { ...o, intent: "draft" });
+    if (asDraft.ok) { submitError = p.error; p = asDraft; }
+  }
   if (!p.ok) back({ error: p.error });
   const v = p.data;
   const companyId = v.company_id;
@@ -40,10 +47,22 @@ export async function saveJobAction(fd: FormData) {
     p_id: v.job_id ?? null, p_company: companyId ?? null, p_fields: fields, p_translations: translations
   });
   if (error || !id) back({ error: errorKey(error) });
+  if (submitError) {
+    revalidatePath(listPath);
+    redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { msg: "jobform.savedFix", error: submitError });
+  }
 
   // "publish" (admin editor only): submit and approve in one step. review_job() re-checks is_admin() in the database.
   if (v.intent === "publish" && area !== "admin") redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { error: "err.forbidden" });
-  if (v.intent === "submit" || v.intent === "publish") {
+  // save_job keeps the status when nothing changed (a live job stays "approved") and an admin may edit a job that
+  // is already "pending_review": submitting those again would fail with invalid_status, so skip what is not needed.
+  let status: string | undefined;
+  if (v.intent !== "draft") status = (await supabase.from("jobs").select("status").eq("id", id).maybeSingle()).data?.status;
+  if (status === "approved") {
+    revalidatePath(listPath);
+    redirectWith(localePath(locale, `/${area}/jobs/${id}`), { msg: v.intent === "publish" ? "jobform.published" : "jobform.noChanges" });
+  }
+  if ((v.intent === "submit" || v.intent === "publish") && status !== "pending_review") {
     const { error: submitError } = await supabase.rpc("submit_job_for_review", { p_job: id });
     if (submitError) redirectWith(localePath(locale, `/${area}/jobs/${id}/edit`), { error: errorKey(submitError) });
   }

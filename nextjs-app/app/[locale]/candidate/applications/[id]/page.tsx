@@ -110,7 +110,7 @@ export default async function ApplicationDetailPage(props: PageProps<{ id: strin
         ) : <p className="muted">{t("common.none")}</p>}
       </section>
 
-      {a.status !== "withdrawn" && (
+      {!["withdrawn", "selected", "rejected"].includes(a.status) && (
         <section className="panel" aria-labelledby="app-withdraw">
           <h2 id="app-withdraw">{t("candidate.application.withdrawHeading")}</h2>
           <p className="muted">{t("candidate.application.withdrawHelp")}</p>

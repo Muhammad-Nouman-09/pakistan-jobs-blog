@@ -1636,8 +1636,8 @@ insert into public.blog_categories (slug, name_en, name_ur, sort_order) values
 on conflict (slug) do nothing;
 
 insert into public.site_settings (key, value) values
-  ('general', '{"siteName":"Pakistan Jobs Blog","contactEmail":"","supportPhone":"","twitter":"","facebook":""}'),
-  ('seo',     '{"defaultTitle":"Pakistan Jobs Blog — Govt & Private Jobs in Pakistan","defaultDescription":"Government and private jobs in Pakistan, checked against official advertisements, with real last dates and direct apply links.","ogImage":""}'),
+  ('general', '{"siteName":"E-commerce Job Hub","contactEmail":"","supportPhone":"","twitter":"","facebook":""}'),
+  ('seo',     '{"defaultTitle":"E-commerce Job Hub — Govt & Private Jobs in Pakistan","defaultDescription":"Government and private jobs in Pakistan, checked against official advertisements, with real last dates and direct apply links.","ogImage":""}'),
   ('adsense', '{"enabled":false,"publisherId":"","slots":{"topBanner":"","inFeed":"","inArticle":"","sidebar":""},"adsTxt":""}')
 on conflict (key) do nothing;
 

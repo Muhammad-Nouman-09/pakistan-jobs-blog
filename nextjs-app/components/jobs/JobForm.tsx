@@ -11,6 +11,8 @@ function TranslationFields({ lang, job, t, required }: { lang: "en" | "ur"; job:
   const tr = job?.translations.find((x) => x.locale === lang);
   const dir = lang === "ur" ? "rtl" : "ltr";
   const small = new Set(["experience", "education", "salary_text"]);
+  // Same limits as lib/validation/job.ts, so the browser stops over-long text before it is posted.
+  const max: Record<string, number> = { title: 200, description: 20000, responsibilities: 10000, requirements: 10000, benefits: 10000, experience: 500, education: 500, salary_text: 300, how_to_apply: 5000 };
   return (
     <fieldset className="panel" lang={lang} dir={dir}>
       <legend><b>{t(`lang.${lang}`)}</b> {required ? `(${t("jobform.mainLanguage")})` : `(${t("common.optional")})`}</legend>
@@ -21,8 +23,8 @@ function TranslationFields({ lang, job, t, required }: { lang: "en" | "ur"; job:
           <div key={f}>
             <label htmlFor={id}>{label}</label>
             {f === "title" || small.has(f)
-              ? <input id={id} name={`tr.${lang}.${f}`} defaultValue={tr?.[f] ?? ""} maxLength={f === "title" ? 200 : 500} required={f === "title" && required} />
-              : <textarea id={id} name={`tr.${lang}.${f}`} defaultValue={tr?.[f] ?? ""} rows={f === "description" ? 8 : 5} maxLength={20000} />}
+              ? <input id={id} name={`tr.${lang}.${f}`} defaultValue={tr?.[f] ?? ""} maxLength={max[f]} />
+              : <textarea id={id} name={`tr.${lang}.${f}`} defaultValue={tr?.[f] ?? ""} rows={f === "description" ? 8 : 5} maxLength={max[f]} />}
           </div>
         );
       })}
@@ -64,7 +66,7 @@ export default function JobForm({ locale, t, area, job, companies, categories, c
                   </select>}
             </div>
             <div>
-              <label htmlFor="category_id">{t("jobform.category")}</label>
+              <label htmlFor="category_id">{t("jobform.category")} *</label>
               <select id="category_id" name="category_id" defaultValue={job?.category_id ?? ""}>
                 <option value="">{t("common.none")}</option>
                 {categories.map((c) => <option key={c.id} value={c.id}>{categoryName(c, locale)}</option>)}
@@ -72,7 +74,7 @@ export default function JobForm({ locale, t, area, job, companies, categories, c
             </div>
             <div>
               <label htmlFor="default_language">{t("jobform.mainLanguage")} *</label>
-              {sel("default_language", job?.default_language ?? locale, [["en", t("lang.en")], ["ur", t("lang.ur")]], true)}
+              {sel("default_language", job?.default_language ?? "en", [["en", t("lang.en")], ["ur", t("lang.ur")]], true)}
             </div>
             <div>
               <label htmlFor="sector">{t("jobform.sector")}</label>
@@ -155,8 +157,8 @@ export default function JobForm({ locale, t, area, job, companies, categories, c
           ))}
         </div>
 
-        <TranslationFields lang="en" job={job} t={t} required={(job?.default_language ?? locale) === "en"} />
-        <TranslationFields lang="ur" job={job} t={t} required={(job?.default_language ?? locale) === "ur"} />
+        <TranslationFields lang="en" job={job} t={t} required={(job?.default_language ?? "en") === "en"} />
+        <TranslationFields lang="ur" job={job} t={t} required={(job?.default_language ?? "en") === "ur"} />
         <p className="muted">{t("jobform.translationNote")}</p>
 
         <div className="panel">
@@ -168,7 +170,7 @@ export default function JobForm({ locale, t, area, job, companies, categories, c
         <p className="row-actions">
           <button className="btn btn-outline" type="submit" name="intent" value="draft">{t("jobform.saveDraft")}</button>
           <button className="btn btn-dark" type="submit" name="intent" value="submit">{t("jobform.saveSubmit")}</button>
-          {area === "admin" && <button className="btn btn-green" type="submit" name="intent" value="publish">{t("jobform.savePublish")}</button>}
+          {area === "admin" && <button className="btn btn-accent" type="submit" name="intent" value="publish">{t("jobform.savePublish")}</button>}
         </p>
         <p className="muted">{job && (job.status === "approved" || job.status === "expired") ? t("jobform.revisionNote") : t("jobform.reviewNote")}</p>
       </fieldset>

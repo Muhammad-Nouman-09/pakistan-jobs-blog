@@ -33,7 +33,7 @@ export default function StaticPage({ prefix, locale, t, children }: { prefix: st
 
 export const CtaLinks = ({ locale, t }: { locale: Locale; t: TFunction }) => (
   <p>
-    <Link className="btn btn-green" href={localePath(locale, "/jobs")}>{t("nav.jobs")} →</Link>{" "}
+    <Link className="btn btn-accent" href={localePath(locale, "/jobs")}>{t("nav.jobs")} →</Link>{" "}
     <Link className="btn btn-outline" href={localePath(locale, "/contact")}>{t("nav.contact")}</Link>
   </p>
 );

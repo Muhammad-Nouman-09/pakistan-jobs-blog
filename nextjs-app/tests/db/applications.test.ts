@@ -255,6 +255,21 @@ describe("private resume files (storage policies)", () => {
     expect(await canRead(w.u.ownerA, "resumes", path)).toBe(false);
   });
 
+  it("a resume cannot point at another user's file, so a withdrawn CV cannot be re-exposed through a new application", async () => {
+    const victimPath = `${w.u.seeker1.id}/cv-victim.pdf`;
+    await putObject(w.u.seeker1, "resumes", victimPath);
+    const [{ id: rid }] = await run<{ id: string }>(w.db, w.u.seeker2, "insert into public.resumes (user_id, title, visibility) values ($1,'Mine','shareable') returning id", [w.u.seeker2.id]);
+    await denied(w.db, w.u.seeker2, "update public.resumes set pdf_path = $2 where id = $1", [rid, victimPath]);
+    await denied(w.db, w.u.seeker2, "insert into public.resumes (user_id, title, visibility, pdf_path) values ($1,'Forged','shareable',$2)", [w.u.seeker2.id, victimPath]);
+  });
+
+  it("a rejected application cannot be withdrawn (withdrawing would let the candidate re-apply)", async () => {
+    const job = await w.publishedJob(w.u.ownerA, w.companyA, { title: "Final Decision Role" });
+    const [{ apply_to_job: app }] = await rpc<{ apply_to_job: string }>(w.db, w.u.seeker2, "apply_to_job", [job, await w.shareableResume(w.u.seeker2, "CV for rejection"), "", "[]"]);
+    await rpc(w.db, w.u.recruiterA, "set_application_status", [app, "rejected"]);
+    expect(await denied(w.db, w.u.seeker2, "select public.withdraw_application($1)", [app])).toMatch(/invalid_status/);
+  });
+
   it("company documents are owner/admin only; company logos are writable by owners only", async () => {
     const doc = `${w.companyA}/registration.pdf`;
     await putObject(w.u.ownerA, "company-documents", doc);

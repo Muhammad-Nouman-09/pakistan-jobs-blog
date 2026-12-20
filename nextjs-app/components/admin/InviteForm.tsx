@@ -32,7 +32,7 @@ export default function InviteForm({ action, locale, company, labels, defaultEma
 
   return (
     <div>
-      <form action={formAction} className="inline-form" onSubmit={() => setCopied(false)}>
+      <form action={formAction} className="inline-form" data-no-pending onSubmit={() => setCopied(false)}>
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="company" value={company} />
         <div>
@@ -45,7 +45,7 @@ export default function InviteForm({ action, locale, company, labels, defaultEma
             {labels.roles.map((r) => <option key={r.value} value={r.value}>{r.label}</option>)}
           </select>
         </div>
-        <button className="btn btn-dark btn-small" type="submit" disabled={pending}>{labels.submit}</button>
+        <button className={`btn btn-dark btn-small${pending ? " is-pending" : ""}`} type="submit" disabled={pending} aria-busy={pending || undefined}>{labels.submit}</button>
       </form>
       {state.error && <p className="notice warn" role="alert">{state.error}</p>}
       {state.email && !state.error && (

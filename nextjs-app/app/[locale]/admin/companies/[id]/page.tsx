@@ -50,7 +50,7 @@ export default async function AdminCompanyDetailPage(props: PageProps<{ id: stri
         <div className="row-actions">
           {company.verification_status !== "verified" && (
             <form action={setVerificationAction}>{hidden}<input type="hidden" name="status" value="verified" />
-              <ConfirmButton className="btn btn-green btn-small" message={t("admin.company.confirmVerify")}>{t("admin.company.verify")}</ConfirmButton></form>
+              <ConfirmButton className="btn btn-accent btn-small" message={t("admin.company.confirmVerify")}>{t("admin.company.verify")}</ConfirmButton></form>
           )}
           {company.verification_status !== "pending" && (
             <form action={setVerificationAction}>{hidden}<input type="hidden" name="status" value="pending" />

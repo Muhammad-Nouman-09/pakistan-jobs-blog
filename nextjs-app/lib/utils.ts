@@ -54,12 +54,20 @@ export function formatSalary(
 
 export function initials(name: string): string {
   const words = String(name || "").replace(/[^A-Za-z ]/g, "").split(/\s+/).filter(Boolean);
-  return (words.slice(0, 2).map((w) => w[0]).join("") || "PJ").toUpperCase();
+  return (words.slice(0, 2).map((w) => w[0]).join("") || "EJH").toUpperCase();
 }
 
 export const isWebUrl = (u: unknown) => /^https?:\/\/[^\s]+$/i.test(String(u || "").trim());
 
 /** Paging helper: clamps a ?page= param. */
+/** Same list url without `page` (an out-of-range page redirects here instead of showing "0 results"). */
+export function withoutPage(base: string, sp: Record<string, string | string[] | undefined>): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries(sp)) if (k !== "page") for (const x of Array.isArray(v) ? v : v ? [v] : []) q.append(k, x);
+  const s = q.toString();
+  return s ? `${base}?${s}` : base;
+}
+
 export function pageParam(v: string | string[] | undefined, max = 1000): number {
   const n = parseInt(Array.isArray(v) ? v[0] : v ?? "1", 10);
   return Number.isFinite(n) ? Math.min(Math.max(n, 1), max) : 1;

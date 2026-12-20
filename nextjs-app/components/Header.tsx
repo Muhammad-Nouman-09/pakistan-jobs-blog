@@ -51,8 +51,9 @@ export default function Header({ locale, labels }: { locale: Locale; labels: Hea
     <header className="site-header">
       <div className="header-inner">
         <Link className="logo" href={localePath(locale)}>
-          <span className="logo-mark">PJ</span>
-          <span><span className="logo-name">{labels.siteName}</span><br /><span className="logo-sub">{labels.siteSub}</span></span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="logo-brand" src="/brand/logo-horizontal.svg" alt={labels.siteName} width={176} height={44} />
+
         </Link>
         <button type="button" className="nav-toggle" aria-expanded={open} aria-controls="site-menu" aria-label={labels.menu} onClick={() => setOpen((o) => !o)}>
           <span className="nav-toggle-bar" aria-hidden="true" />

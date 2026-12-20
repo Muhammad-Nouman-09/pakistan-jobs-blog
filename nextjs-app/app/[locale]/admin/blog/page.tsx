@@ -18,7 +18,7 @@ export default async function AdminBlogPage(props: PageProps) {
   return (
     <>
       <Flash params={sp} t={t} />
-      <p className="row-actions"><Link className="btn btn-green btn-small" href={path("/blog/new")}>{t("admin.blog.new")}</Link></p>
+      <p className="row-actions"><Link className="btn btn-accent btn-small" href={path("/blog/new")}>{t("admin.blog.new")}</Link></p>
       <Filters action={path("/blog")} t={t}>
         <SelectField id="b-status" name="status" label={t("common.status")} value={status}
           options={[{ value: "", label: t("common.all") }, ...POST_STATUSES.map((s) => ({ value: s, label: t(`admin.blog.status.${s}`) }))]} />

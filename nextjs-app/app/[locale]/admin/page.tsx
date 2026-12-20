@@ -31,7 +31,7 @@ export default async function AdminOverviewPage(props: PageProps) {
       <section className="panel" aria-labelledby="quick-actions">
         <h2 id="quick-actions">{t("admin.quick.title")}</h2>
         <div className="row-actions">
-          <Link className="btn btn-green" href={path("/jobs/new")}>+ {t("admin.jobs.post")}</Link>
+          <Link className="btn btn-accent" href={path("/jobs/new")}>+ {t("admin.jobs.post")}</Link>
           <Link className="btn btn-outline" href={path("/jobs")}>{t("admin.quick.reviewJobs")}{stats?.pending_jobs ? ` (${n(stats.pending_jobs)})` : ""}</Link>
           <Link className="btn btn-outline" href={path("/companies/new")}>+ {t("admin.company.create")}</Link>
           <Link className="btn btn-outline" href={path("/blog/new")}>+ {t("admin.quick.newPost")}</Link>

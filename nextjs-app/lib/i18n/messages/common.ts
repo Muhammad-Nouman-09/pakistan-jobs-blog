@@ -2,8 +2,8 @@
 // reviewed by a native speaker before launch (tracked in context.md → "Known issues").
 export const common = {
   en: {
-    "site.name": "Pakistan Jobs",
-    "site.sub": "BLOG · PAKISTAN",
+    "site.name": "E-commerce Job Hub",
+    "site.short": "EJH", "site.sub": "No agents, no fees, no middlemen",
     "nav.home": "Home", "nav.jobs": "Find Jobs", "nav.companies": "Companies", "nav.blog": "Career Blog",
     "nav.about": "About Us", "nav.contact": "Contact Us", "nav.postJob": "POST A JOB", "nav.findJobs": "FIND JOBS",
     "nav.signIn": "SIGN IN", "nav.joinFree": "JOIN FREE", "nav.signOut": "Sign out", "nav.dashboard": "Dashboard",
@@ -11,7 +11,7 @@ export const common = {
     "footer.about": "Government and private jobs in Pakistan from verified employers, reviewed by our team before they are published. Always confirm the deadline and eligibility in the official advertisement before applying.",
     "footer.jobs": "Jobs", "footer.site": "Site", "footer.resources": "Resources",
     "footer.privacy": "Privacy Policy", "footer.terms": "Terms and Conditions", "footer.signin": "Sign In / Join Free",
-    "footer.myDashboard": "My Dashboard", "footer.employers": "For Employers", "footer.copyright": "© {year} Pakistan Jobs Blog. All rights reserved.",
+    "footer.myDashboard": "My Dashboard", "footer.employers": "For Employers", "footer.copyright": "© {year} E-commerce Job Hub (EJH). All rights reserved.",
     "action.save": "Save", "action.saveChanges": "Save changes", "action.cancel": "Cancel", "action.delete": "Delete", "action.edit": "Edit",
     "action.view": "View", "action.back": "Back", "action.search": "Search", "action.submit": "Submit", "action.next": "Next",
     "action.previous": "Previous", "action.apply": "Apply", "action.confirm": "Are you sure?", "action.create": "Create",
@@ -46,7 +46,7 @@ export const common = {
     "error.title": "Something went wrong", "error.text": "An unexpected error occurred. Please try again.", "error.retry": "Try again"
   },
   ur: {
-    "site.name": "پاکستان جابز", "site.sub": "بلاگ · پاکستان",
+    "site.name": "E-commerce Job Hub", "site.short": "EJH", "site.sub": "نہ ایجنٹ، نہ فیس، نہ کوئی بیچ کا آدمی",
     "nav.home": "ہوم", "nav.jobs": "نوکریاں تلاش کریں", "nav.companies": "کمپنیاں", "nav.blog": "کیریئر بلاگ",
     "nav.about": "ہمارے بارے میں", "nav.contact": "رابطہ کریں", "nav.postJob": "نوکری شائع کریں", "nav.findJobs": "نوکریاں تلاش کریں",
     "nav.signIn": "سائن اِن", "nav.joinFree": "مفت رجسٹر ہوں", "nav.signOut": "سائن آؤٹ", "nav.dashboard": "ڈیش بورڈ",
@@ -54,7 +54,7 @@ export const common = {
     "footer.about": "تصدیق شدہ آجروں کی طرف سے پاکستان میں سرکاری اور نجی نوکریاں، جو شائع ہونے سے پہلے ہماری ٹیم کے جائزے سے گزرتی ہیں۔ درخواست دینے سے پہلے سرکاری اشتہار میں آخری تاریخ اور اہلیت ضرور دیکھ لیں۔",
     "footer.jobs": "نوکریاں", "footer.site": "سائٹ", "footer.resources": "وسائل",
     "footer.privacy": "پرائیویسی پالیسی", "footer.terms": "شرائط و ضوابط", "footer.signin": "سائن اِن / مفت رجسٹر",
-    "footer.myDashboard": "میرا ڈیش بورڈ", "footer.employers": "آجروں کے لیے", "footer.copyright": "© {year} پاکستان جابز بلاگ۔ جملہ حقوق محفوظ ہیں۔",
+    "footer.myDashboard": "میرا ڈیش بورڈ", "footer.employers": "آجروں کے لیے", "footer.copyright": "© {year} E-commerce Job Hub۔ جملہ حقوق محفوظ ہیں۔",
     "action.save": "محفوظ کریں", "action.saveChanges": "تبدیلیاں محفوظ کریں", "action.cancel": "منسوخ", "action.delete": "حذف کریں", "action.edit": "ترمیم",
     "action.view": "دیکھیں", "action.back": "واپس", "action.search": "تلاش", "action.submit": "جمع کرائیں", "action.next": "اگلا",
     "action.previous": "پچھلا", "action.apply": "درخواست دیں", "action.confirm": "کیا آپ کو یقین ہے؟", "action.create": "بنائیں",

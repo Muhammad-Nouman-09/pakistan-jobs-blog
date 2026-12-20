@@ -5,9 +5,9 @@ export interface GeneralSettings { siteName: string; contactEmail: string; suppo
 export interface SeoSettings { defaultTitle: string; defaultDescription: string; ogImage: string }
 
 export const DEFAULT_ADSENSE: AdsenseSettings = { enabled: false, publisherId: "", slots: { topBanner: "", inFeed: "", inArticle: "", sidebar: "" }, adsTxt: "" };
-export const DEFAULT_GENERAL: GeneralSettings = { siteName: "Pakistan Jobs Blog", contactEmail: "", supportPhone: "", twitter: "", facebook: "" };
+export const DEFAULT_GENERAL: GeneralSettings = { siteName: "E-commerce Job Hub", contactEmail: "", supportPhone: "", twitter: "", facebook: "" };
 export const DEFAULT_SEO: SeoSettings = {
-  defaultTitle: "Pakistan Jobs Blog — Govt & Private Jobs in Pakistan",
+  defaultTitle: "E-commerce Job Hub — Govt & Private Jobs in Pakistan",
   defaultDescription: "Government and private jobs in Pakistan from verified employers, with real last dates and direct apply links.",
   ogImage: ""
 };
@@ -33,3 +33,20 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 /** AdSense is active only with an enabled flag AND a well-formed publisher id. */
 export const adsenseActive = (a: AdsenseSettings) => a.enabled && PUBLISHER_RE.test(a.publisherId);
+
+/**
+ * Site-wide title / description / name for metadata. The admin SEO + General settings are single-language
+ * (English) fields, so they apply to English pages; Urdu pages keep their translations. The OG image is shared.
+ */
+export async function siteDefaults(locale: "en" | "ur", t: (key: string) => string) {
+  const s = await getSiteSettings();
+  const en = locale === "en";
+  return {
+    title: en ? s.seo.defaultTitle : t("meta.defaultTitle"),
+    description: en ? s.seo.defaultDescription : t("meta.defaultDescription"),
+    siteName: en ? s.general.siteName : t("site.name"),
+    ogImage: s.seo.ogImage || undefined,
+    twitter: s.general.twitter,
+    facebook: s.general.facebook
+  };
+}

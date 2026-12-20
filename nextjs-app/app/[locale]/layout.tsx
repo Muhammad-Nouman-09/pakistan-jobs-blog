@@ -3,9 +3,13 @@ import { notFound } from "next/navigation";
 import "../globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import FormPending from "@/components/ui/FormPending";
+import NavProgress from "@/components/ui/NavProgress";
+import { Suspense } from "react";
 import { createT } from "@/lib/i18n";
 import { dirOf, isLocale, LOCALES, type Locale } from "@/lib/i18n/config";
 import { siteUrl } from "@/lib/env";
+import { siteDefaults } from "@/lib/services/settings";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
@@ -14,12 +18,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = createT(locale);
+  const d = await siteDefaults(locale, t);   // admin SEO/General settings (English), translations otherwise
   return {
     metadataBase: new URL(siteUrl()),
-    title: { default: t("meta.defaultTitle"), template: `%s | ${t("site.name")}` },
-    description: t("meta.defaultDescription"),
-    applicationName: t("site.name"),
-    openGraph: { siteName: t("site.name"), locale: locale === "ur" ? "ur_PK" : "en_PK", type: "website" }
+    title: { default: d.title, template: `%s | ${t("site.short")}` },
+    description: d.description,
+    applicationName: d.siteName,
+    openGraph: { siteName: d.siteName, locale: locale === "ur" ? "ur_PK" : "en_PK", type: "website", ...(d.ogImage ? { images: [{ url: d.ogImage }] } : {}) }
   };
 }
 
@@ -40,6 +45,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Header locale={locale} labels={labels} />
         <div id="main">{children}</div>
         <Footer locale={locale} t={t} />
+        <Suspense fallback={null}><FormPending /><NavProgress /></Suspense>
       </body>
     </html>
   );

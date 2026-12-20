@@ -17,7 +17,7 @@ export const jobform = {
     "jobform.savePublish": "Save and publish now", "jobform.published": "Job published. It is now live on the site.", "jobform.saveDraft": "Save draft", "jobform.saveSubmit": "Save and submit for review",
     "jobform.reviewNote": "Every job is reviewed by our team before it is published. You will be notified of the decision.",
     "jobform.revisionNote": "This job is live. Saving creates a new draft revision; the approved version stays online until the revision is approved.",
-    "jobform.saved": "Draft saved.", "jobform.submitted": "Submitted for review. You will be notified when it is approved.",
+    "jobform.saved": "Draft saved.", "jobform.noChanges": "Nothing changed — the live version stays as it is.", "jobform.savedFix": "Your job was saved as a draft. Fix the problem below, then submit again.", "jobform.submitted": "Submitted for review. You will be notified when it is approved.",
     "jobform.op_withdraw": "The job was withdrawn from review and is a draft again.", "jobform.op_archive": "The job was archived and taken offline.",
     "jobform.op_restore": "The job was restored as a draft.", "jobform.op_submit": "Submitted for review."
   },
@@ -38,7 +38,7 @@ export const jobform = {
     "jobform.savePublish": "محفوظ کریں اور ابھی شائع کریں", "jobform.published": "نوکری شائع ہو گئی۔ اب یہ سائٹ پر لائیو ہے۔", "jobform.saveDraft": "مسودہ محفوظ کریں", "jobform.saveSubmit": "محفوظ کریں اور جائزے کے لیے جمع کرائیں",
     "jobform.reviewNote": "ہر نوکری شائع ہونے سے پہلے ہماری ٹیم جانچتی ہے۔ فیصلے سے آپ کو آگاہ کیا جائے گا۔",
     "jobform.revisionNote": "یہ نوکری لائیو ہے۔ محفوظ کرنے سے نیا مسودہ بنتا ہے؛ منظور شدہ ورژن اس وقت تک آن لائن رہتا ہے جب تک نیا ورژن منظور نہ ہو۔",
-    "jobform.saved": "مسودہ محفوظ ہو گیا۔", "jobform.submitted": "جائزے کے لیے جمع کرا دی گئی۔ منظوری پر آپ کو اطلاع ملے گی۔",
+    "jobform.saved": "مسودہ محفوظ ہو گیا۔", "jobform.noChanges": "کوئی تبدیلی نہیں — لائیو ورژن جوں کا توں ہے۔", "jobform.savedFix": "آپ کی نوکری مسودے کے طور پر محفوظ ہو گئی ہے۔ نیچے دیا گیا مسئلہ درست کریں، پھر دوبارہ جمع کرائیں۔", "jobform.submitted": "جائزے کے لیے جمع کرا دی گئی۔ منظوری پر آپ کو اطلاع ملے گی۔",
     "jobform.op_withdraw": "نوکری جائزے سے واپس لے لی گئی اور دوبارہ مسودہ ہے۔", "jobform.op_archive": "نوکری محفوظ شدہ میں منتقل ہو گئی اور آف لائن ہو گئی۔",
     "jobform.op_restore": "نوکری مسودے کے طور پر بحال ہو گئی۔", "jobform.op_submit": "جائزے کے لیے جمع کرا دی گئی۔"
   }

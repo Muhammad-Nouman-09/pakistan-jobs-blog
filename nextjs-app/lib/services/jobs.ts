@@ -30,8 +30,11 @@ export async function loadJobForEdit(supabase: SupabaseClient, id: string): Prom
   return { ...(job as unknown as Omit<JobEditData, "translations">), translations: (translations ?? []) as JobTranslationRow[] };
 }
 
-export async function loadCategories(supabase: SupabaseClient): Promise<Category[]> {
-  const { data } = await supabase.from("job_categories").select("id,slug,name_en,name_ur").eq("is_active", true).order("sort_order").order("name_en");
+/** Active categories, plus `keepId` (a job's current category) even if it was deactivated, so re-saving keeps it. */
+export async function loadCategories(supabase: SupabaseClient, keepId?: string | null): Promise<Category[]> {
+  let q = supabase.from("job_categories").select("id,slug,name_en,name_ur");
+  q = keepId && /^[0-9a-f-]{36}$/i.test(keepId) ? q.or(`is_active.eq.true,id.eq.${keepId}`) : q.eq("is_active", true);
+  const { data } = await q.order("sort_order").order("name_en");
   return (data ?? []) as Category[];
 }
 

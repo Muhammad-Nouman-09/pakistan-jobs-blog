@@ -194,6 +194,8 @@ export async function toggleSaveJobAction(fd: FormData) {
   if (!p.ok) redirectWith(returnTo, { error: p.error });
 
   const { data: existing } = await supabase.from("saved_jobs").select("job_id").eq("user_id", user.id).eq("job_id", p.data.job_id).maybeSingle();
+  // mode=save (job page button, which cannot know the saved state): never un-save an already saved job.
+  if (existing && o.mode === "save") redirectWith(returnTo, { msg: "candidate.savedAdded" });
   if (existing) {
     const { error } = await supabase.from("saved_jobs").delete().eq("user_id", user.id).eq("job_id", p.data.job_id);
     if (error) redirectWith(returnTo, { error: errorKey(error) });

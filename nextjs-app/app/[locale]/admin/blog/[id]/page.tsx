@@ -42,7 +42,7 @@ export default async function AdminEditPostPage(props: PageProps<{ id: string }>
                 <label htmlFor="publish-date">{t("admin.blog.scheduleDate")}</label>
                 <input id="publish-date" name="publish_date" type="date" />
               </div>
-              <ConfirmButton className="btn btn-green btn-small" message={t("admin.blog.confirmPublish")}>{t("admin.blog.publish")}</ConfirmButton>
+              <ConfirmButton className="btn btn-accent btn-small" message={t("admin.blog.confirmPublish")}>{t("admin.blog.publish")}</ConfirmButton>
             </form>
           )}
           {post.status === "published" && (

@@ -64,7 +64,7 @@ export default async function AdminJobDetailPage(props: PageProps<{ id: string }
           <div className="grid-2">
             <form action={reviewJobAction}>
               <input type="hidden" name="locale" value={locale} /><input type="hidden" name="job" value={job.id} /><input type="hidden" name="action" value="approve" />
-              <p><ConfirmButton className="btn btn-green" message={t("admin.job.confirmApprove")}>{t("admin.job.approve")}</ConfirmButton></p>
+              <p><ConfirmButton className="btn btn-accent" message={t("admin.job.confirmApprove")}>{t("admin.job.approve")}</ConfirmButton></p>
             </form>
             <span />
             <form action={reviewJobAction}>

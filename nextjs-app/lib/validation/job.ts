@@ -48,6 +48,9 @@ export const jobFormSchema = z.object({
   if (v.intent !== "draft") {
     if (!main || main.description.length < 30) add("v.content_required", ["tr", v.default_language, "description"]);
     if (!v.deadline || v.deadline < todayPK()) add("v.deadline_past", ["deadline"]);
+    // submit_job_for_review() also requires these; check here so the job isn't silently left as a draft.
+    if (!v.category_id) add("v.category_required", ["category_id"]);
+    if (!v.city) add("v.location_required", ["city"]);
   }
 });
 

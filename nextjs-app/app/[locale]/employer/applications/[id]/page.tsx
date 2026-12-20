@@ -108,7 +108,9 @@ export default async function ApplicationDetailPage(props: PageProps<{ id: strin
             <input type="hidden" name="from" value="detail" />
             <label htmlFor="status" style={{ margin: 0 }}>{t("common.status")}</label>
             <select id="status" name="status" defaultValue={status === "submitted" ? "viewed" : status}>
-              {REVIEWABLE_STATUSES.map((s) => <option key={s} value={s}>{t(`appStatus.${s}`)}</option>)}
+              {/* "viewed" only applies to a new application; the database ignores it later, so don't offer it. */}
+              {REVIEWABLE_STATUSES.filter((s) => s !== "viewed" || status === "submitted" || status === "viewed")
+                .map((s) => <option key={s} value={s}>{t(`appStatus.${s}`)}</option>)}
             </select>
             <button className="btn btn-dark btn-small" type="submit">{t("action.save")}</button>
           </form>
